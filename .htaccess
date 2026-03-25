@@ -1,0 +1,24 @@
+# Disable directory listing
+Options -Indexes
+
+# Prevent access to dotfiles
+<FilesMatch "^\.">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Prevent access to sensitive file types
+<FilesMatch "\.(bak|backup|log|sql|php~|env|ini|conf|sh|py|rb|yml|yaml|xml|key|cert|pem)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Block access to sensitive directories
+<DirectoryMatch "^(.*/)?(\.git|\.svn|logs|backups|config)/">
+    Order Allow,Deny
+    Deny from all
+</DirectoryMatch>
+
+RewriteEngine On
+RewriteCond %{REQUEST_URI} !^/public/
+RewriteRule ^(.*)$ /public/$1 [L]
